@@ -1143,7 +1143,7 @@
     <div class="section-title"><h2>Produtividade Médica Individual</h2><span class="tag">CONTAS AUDITADAS POR MÉDICO · NOVEMBRO 2026</span></div>
     <div class="panel" style="animation-delay:.05s">
       <div id="rrMedicoTable" style="margin-top:8px"></div>
-      <div class="insight warn"><b>Dr. Davi não encaminhou a produção de novembro</b> e fica fora do total da equipe. <b>Dr. Filipe</b> segue sem carga horária informada (4º mês), sem taxa de contas/hora.</div>
+      <div class="insight warn">Equipe médica: <b>5.180 contas</b> (−5,4% vs outubro); a produção do Dr. Davi chegou depois e foi incluída em 14/12. <b>Dr. Filipe</b> segue sem carga horária informada (4º mês), sem taxa de contas/hora.</div>
       <div class="source-tag" style="margin-top:12px">Dados fornecidos por Tayná Santos Pimentel · Coordenadora de Auditoria Retrospectiva</div>
     </div>
   </section>
@@ -1581,7 +1581,7 @@ const KPIS = {
   {label:'Contas por Enfermeiros · Nov', value:'8.946', delta:'= total oficial do mês · sem contas sem auditor', cls:'up', color:'green', note:'13 enfermeiros auditores · Genisete volta das férias'},
   {label:'Maior Volume Bruto', value:'1.245', delta:'Inessa · vs 1.352 em Outubro', cls:'neutral', color:'teal', note:'Pronto Atendimento 918 + SADT 248 + Internamento 79'},
   {label:'Maior Pontuação Ponderada', value:'1.980', delta:"Maria D'Coeli", cls:'up', color:'green', note:'Internamento, Home Care, PA e SADT'},
-  {label:'Contas por Médicos · Nov', value:'4.623', delta:'-15,6% vs Outubro (5.477)', cls:'down', color:'blue', note:'6 médicos · Dr. Davi não enviou a produção'},
+  {label:'Contas por Médicos · Nov', value:'5.180', delta:'-5,4% vs Outubro (5.477)', cls:'down', color:'blue', note:'7 médicos · inclui Dr. Filipe, sem carga horária'},
   {label:'Maior Taxa Médica', value:'13,91/h', delta:'Dr. Lucas · 1.205 contas', cls:'up', color:'purple', note:'Contas ÷ (h/semana × 4,33)'},
  ],
  'retro-des':[
@@ -1656,7 +1656,6 @@ initFns['overview'] = function(){
     {cells:['Regulação · Produtividade','Peritos SADT na meta (18/h)','Perícia SADT','<b style="color:var(--amber)">4 de 9</b> (eram 5 em outubro)','Ana Angélica recua após os turnos adicionais de outubro; André Luiz cobriu reversões de cirurgias — acompanhar em dezembro']},
     {cells:['Regulação · Produtividade','Análises do IPESCARDIO','Peritos IPESCARDIO','<b style="color:var(--amber)">67 análises</b> (91 → 83 → 74 → 67)','3º mês seguido de queda — entender a redução com os peritos']},
     {cells:['Regulação · Desempenho','Divergência no total de eletivos','Central de Autorizações','<b style="color:var(--amber)">742 vs 739</b>','A soma das especialidades dá 742; a Central informou 739 — conferir a diferença de 3 solicitações']},
-    {cells:['Retrospectiva','Produção médica não encaminhada','Dr. Davi','<b style="color:var(--amber)">sem dados</b> em novembro','Solicitar o envio da produção — fora do total da equipe neste mês']},
   ]);
 };
 
@@ -2373,7 +2372,7 @@ initFns['retro-prod'] = function(){
   // Carga horária semanal por médico (informada pelo setor) — usada para calcular a média de contas/hora.
   // Parâmetro: contas no mês ÷ (carga horária semanal × 4,33 semanas, média de semanas por mês).
   // Dr. FILIPE segue sem carga horária semanal informada (4º mês) — total exibido, mas sem taxa de contas/hora.
-  // DAVI: produção de novembro não encaminhada — fica fora do total da equipe (decisão de Bruno: não esperar, só destacar).
+  // DAVI: produção de novembro encaminhada depois e incluída em 14/12.
   // Perícia Presencial (Ipes Sede) de novembro = perícias realizadas (33 cada), conforme ajuste de Bruno na base.
   const horasSemana = {'LUCAS':20, 'DAVI':15, 'MARIA DO CARMO':16, 'MARCO ANTÔNIO':15, 'CAMYLLA':15, 'VERA':16};
   const SEMANAS_MES = 4.33;
@@ -2385,8 +2384,8 @@ initFns['retro-prod'] = function(){
     ['MARIA DO CARMO', [['Oftalmos',223],['Medicina Santa Cecília',83],['Camargo e Mendonça',57],['Angiovascular',50],['Clínica do Ombro',44],['Unicapse',33],['Mastoclin',23],['Araújo e Hora',22],['Instituto da Catarata',17],['Gastrus',15],['Cerne',13],['Endocentro',12],['Instituto de ORL',9],['Semep',8],['LR',6],['P&G',6],['Oncoar',4],['Ricardo Dantas',3],['Siqueira e França',3],['Antonio Alberto',2],['JR Ocke',2],['San Juan',2],['Socia',2],['CHABP',1],['SGEAAA',1],['Zacarias Junior',1]]],
     ['CAMYLLA', [['Hospital São Lucas',310],['Hospital Renascença',268],['Perícia Presencial (Ipes Sede)',33],['Hospital São Lucas (Repasses)',30]]],
     ['MARCO ANTÔNIO', [['Hospital Cirurgia',299],['SPA Ipes',160],['Hospital do Coração',101],['Perícia Presencial (Ipes Sede)',33],['PJ Sarasqueta e Fernando Coelho (sem contas na competência)',0]]],
+    ['DAVI', [['PJ Ipes',211],['Decós',95],['Angiocor',78],['Clínica e Maternidade Santa Helena',67],['Hospital de Olhos',65],['Hospital Santa Izabel',22],['Hospital São José',19]]],
     ['VERA', [['Hospital Primavera',187]]],
-    ['DAVI', []],
   ];
   table('rrMedicoTable', ['Médico','Total','Contas/Hora','Detalhamento por Prestador'], medicos.map(([nome,itens])=>{
     const semDado = itens.length === 0;
@@ -2494,28 +2493,28 @@ initFns['retro-des'] = function(){
     {cells:['Internamento Day Psiquiátrico','—','<b>—</b>','<span style="color:var(--text-faint)">sem registro</span>']},
     {cells:['<b style="color:var(--text)">Total Geral</b>','<b>8.836</b>','<b style="color:var(--teal)">8.946</b>', vspan('+1,2%')], total:true}]);
 
-  // Recursos por prestador — novembro (índice = recursos ÷ contas apresentadas), com o índice de outubro ao lado.
+  // Recursos por prestador — novembro (índice = recursos ÷ contas apresentadas), com o índice de outubro antes (mesma ordem das demais tabelas: mês anterior → atual).
   // Destaque vermelho: índice de pelo menos 2 vezes a média do mês (5,69% → corte 11,38%). Santa Izabel, Avosos e Vitta tiveram recursos
   // em outubro e zeraram em novembro; os demais prestadores não tiveram recursos em outubro nem em novembro.
-  table('rrRecursosTable', ['Prestador','Quantidade Apresentada','Recursos','Índice Nov (%)','Índice Out (%)','Variação'], [
-    {cells:['Hospital do Coração','198','49','<b>24,75%</b>','43,58%', vspanInv('-18,83 p.p.')], alert:true},
-    {cells:['Oncohematos','70','15','<b>21,43%</b>','16,46%', vspanInv('+4,97 p.p.')], alert:true},
-    {cells:['Hospital São Lucas','319','59','<b>18,50%</b>','23,04%', vspanInv('-4,54 p.p.')], alert:true},
-    {cells:['Hospital São José','19','3','<b>15,79%</b>','0,00%', vspanInv('+15,79 p.p.')], alert:true},
-    {cells:['Hospital Primavera','1.148','162','<b>14,11%</b>','17,84%', vspanInv('-3,73 p.p.')], alert:true},
-    {cells:['San Giovanni','22','3','<b>13,64%</b>','0,49%', vspanInv('+13,15 p.p.')], alert:true},
-    {cells:['Clínica e Matern. St Helena','300','30','<b>10,00%</b>','12,54%', vspanInv('-2,54 p.p.')]},
-    {cells:['Constat','501','47','<b>9,38%</b>','6,81%', vspanInv('+2,57 p.p.')]},
-    {cells:['Decós','362','17','<b>4,70%</b>','10,43%', vspanInv('-5,73 p.p.')]},
-    {cells:['Hospital Cirurgia','315','14','<b>4,44%</b>','16,47%', vspanInv('-12,03 p.p.')]},
-    {cells:['Hospital Renascença','3.061','101','<b>3,30%</b>','1,54%', vspanInv('+1,76 p.p.')]},
-    {cells:['Oncobrasil','186','4','<b>2,15%</b>','3,31%', vspanInv('-1,16 p.p.')]},
-    {cells:['Helpmed','304','3','<b>0,99%</b>','0,00%', vspanInv('+0,99 p.p.')]},
-    {cells:['Núcleo de Oncologia (NOS)','234','2','<b>0,85%</b>','2,30%', vspanInv('-1,45 p.p.')]},
-    {cells:['Hospital Santa Izabel','293','0','<b>0,00%</b>','2,06%', vspanInv('-2,06 p.p.')]},
-    {cells:['Avosos','192','0','<b>0,00%</b>','1,41%', vspanInv('-1,41 p.p.')]},
-    {cells:['Vitta','229','0','<b>0,00%</b>','0,53%', vspanInv('-0,53 p.p.')]},
-    {cells:['<b style="color:var(--text)">Total (todos os prestadores)</b>','<b>8.946</b>','<b>509</b>','<b style="color:var(--teal)">5,69%</b>','<b>6,29%</b>', vspanInv('↓ 0,60 p.p.')], total:true},
+  table('rrRecursosTable', ['Prestador','Quantidade Apresentada','Recursos','Índice Out (%)','Índice Nov (%)','Variação'], [
+    {cells:['Hospital do Coração','198','49','43,58%','<b>24,75%</b>', vspanInv('-18,83 p.p.')], alert:true},
+    {cells:['Oncohematos','70','15','16,46%','<b>21,43%</b>', vspanInv('+4,97 p.p.')], alert:true},
+    {cells:['Hospital São Lucas','319','59','23,04%','<b>18,50%</b>', vspanInv('-4,54 p.p.')], alert:true},
+    {cells:['Hospital São José','19','3','0,00%','<b>15,79%</b>', vspanInv('+15,79 p.p.')], alert:true},
+    {cells:['Hospital Primavera','1.148','162','17,84%','<b>14,11%</b>', vspanInv('-3,73 p.p.')], alert:true},
+    {cells:['San Giovanni','22','3','0,49%','<b>13,64%</b>', vspanInv('+13,15 p.p.')], alert:true},
+    {cells:['Clínica e Matern. St Helena','300','30','12,54%','<b>10,00%</b>', vspanInv('-2,54 p.p.')]},
+    {cells:['Constat','501','47','6,81%','<b>9,38%</b>', vspanInv('+2,57 p.p.')]},
+    {cells:['Decós','362','17','10,43%','<b>4,70%</b>', vspanInv('-5,73 p.p.')]},
+    {cells:['Hospital Cirurgia','315','14','16,47%','<b>4,44%</b>', vspanInv('-12,03 p.p.')]},
+    {cells:['Hospital Renascença','3.061','101','1,54%','<b>3,30%</b>', vspanInv('+1,76 p.p.')]},
+    {cells:['Oncobrasil','186','4','3,31%','<b>2,15%</b>', vspanInv('-1,16 p.p.')]},
+    {cells:['Helpmed','304','3','0,00%','<b>0,99%</b>', vspanInv('+0,99 p.p.')]},
+    {cells:['Núcleo de Oncologia (NOS)','234','2','2,30%','<b>0,85%</b>', vspanInv('-1,45 p.p.')]},
+    {cells:['Hospital Santa Izabel','293','0','2,06%','<b>0,00%</b>', vspanInv('-2,06 p.p.')]},
+    {cells:['Avosos','192','0','1,41%','<b>0,00%</b>', vspanInv('-1,41 p.p.')]},
+    {cells:['Vitta','229','0','0,53%','<b>0,00%</b>', vspanInv('-0,53 p.p.')]},
+    {cells:['<b style="color:var(--text)">Total (todos os prestadores)</b>','<b>8.946</b>','<b>509</b>','<b>6,29%</b>','<b style="color:var(--teal)">5,69%</b>', vspanInv('↓ 0,60 p.p.')], total:true},
   ]);
 };
 
